@@ -1,0 +1,96 @@
+{
+  "cancel_on": "staff.offboarding_cancelled",
+  "metric": "交接完成天数",
+  "name": "员工离职交接",
+  "owner_role": "运营主管",
+  "steps": [
+    {
+      "checks": [
+        "清单已核对"
+      ],
+      "due": "1 个工作日",
+      "id": 1,
+      "name": "生成交接清单",
+      "owner_role": "运营主管",
+      "prefill": [
+        "会员企业",
+        "线索",
+        "商机",
+        "进行中的 SOP 待办",
+        "负责的知识文档"
+      ],
+      "prefill_detail": "每类给出数量与明细链接"
+    },
+    {
+      "due": "1 个工作日",
+      "id": 2,
+      "name": "指定接手人",
+      "outputs": [
+        "按清单类别分配接手人，可多人"
+      ],
+      "owner_role": "运营主管"
+    },
+    {
+      "checks": [
+        "接手人确认已阅"
+      ],
+      "due": "3 个工作日",
+      "id": 3,
+      "name": "逐项交接说明",
+      "outputs": [
+        "每家重点会员与每条在途商机的交接说明，不少于 50 字"
+      ],
+      "owner_role": "离职员工"
+    },
+    {
+      "due": "1 个工作日",
+      "id": 4,
+      "interfaces": [
+        "待办批量转交接口（桩）",
+        "CRM 负责人变更接口（桩）"
+      ],
+      "name": "执行批量转交",
+      "outputs": [
+        "转交数量"
+      ],
+      "owner_role": "运营主管"
+    },
+    {
+      "condition": {
+        "requires": "wechat_work_enabled",
+        "skip_when": "未启用企业微信时自动跳过"
+      },
+      "due": "1 个工作日",
+      "id": 5,
+      "name": "企业微信客户继承",
+      "owner_role": "运营主管"
+    },
+    {
+      "checks": [
+        "账号已停用",
+        "二次验证已解绑",
+        "导出与审批权限已回收"
+      ],
+      "due": "最后工作日当天",
+      "id": 6,
+      "name": "账号停用与权限回收",
+      "owner_role": "系统管理员"
+    },
+    {
+      "completion_rule": "遗留未转交数必须为 0 才能完成",
+      "due": "最后工作日当天",
+      "id": 7,
+      "name": "主管确认",
+      "outputs": [
+        "交接完成确认与遗留问题"
+      ],
+      "owner_role": "运营主管"
+    }
+  ],
+  "template_id": "S3-SOP-035",
+  "trigger": {
+    "bind_object": "staff",
+    "event": "staff.offboarding_started",
+    "note": "员工账号由 S2-IAM 管理，本模板只消费事件，不管理账号"
+  }
+}
