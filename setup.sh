@@ -61,8 +61,12 @@ echo "=== 2/4 自测 pytest ==="
 echo "=== 3/4 变异自证 ==="
 "$PY" scripts/mutation_check.py || { echo "ERROR: 变异自证未通过" >&2; exit 1; }
 
-echo "=== 4/4 核对 MANIFEST ==="
-sha256sum -c MANIFEST || { echo "ERROR: MANIFEST 核对失败" >&2; exit 1; }
+echo "=== 4/4 核对 MANIFEST（本地有 MANIFEST 时）==="
+if [ -f MANIFEST ]; then
+  sha256sum -c MANIFEST || { echo "ERROR: MANIFEST 核对失败" >&2; exit 1; }
+else
+  echo "SKIP: 远端克隆无 MANIFEST（MANIFEST 是本地核验件，不进仓），跳过此步"
+fi
 
 echo "SELFTEST: PASS"
 exit 0

@@ -20,7 +20,7 @@ ClawHunt #2596 的最小样品：只覆盖本单 5 条验收标准，不含业�
 bash setup.sh
 ```
 
-自测分四步，任何一步失败都退出非零：① sop-lint；② pytest 全量；③ 变异自证；④ MANIFEST 核验。成功打印 `SELFTEST: PASS`。
+自测分四步，任何一步失败都退出非零：① sop-lint；② pytest 全量；③ 变异自证；④ MANIFEST 核验（本地有 MANIFEST 时；远端克隆无 MANIFEST 时跳过此步，MANIFEST 是本地核验件，不进仓）。成功打印 `SELFTEST: PASS`。
 
 单独跑：
 
