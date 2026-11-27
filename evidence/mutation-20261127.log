@@ -1,10 +1,10 @@
 === A 相：原样全量 ===
-22 passed in 0.68s
+22 passed in 0.54s
 === B 相：变异 1（第④步只计数、不改状态）===
-2 failed, 1 passed in 0.19s
+2 failed, 1 passed in 0.37s
 === B 相：变异 2（遗留未转交数恒为 0）===
-2 failed, 1 passed in 0.31s
+2 failed, 1 passed in 0.21s
 === C 相：源文件未动 + 原样全量 ===
 引擎源文件 SHA256 变异前后一致 f2764205d09927f8e9767590d25291cdeaf50eed4686c42d341269adc7b64b9a
-22 passed in 0.65s
+22 passed in 0.41s
 MUTATION CHECK: PASS

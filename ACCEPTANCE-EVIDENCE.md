@@ -34,16 +34,17 @@
 
 ## 测试总结果
 
-- `python3 -m pytest -q` → `22 passed in 0.70s`（见 `evidence/pytest-20261127.log`）
+- `python3 -m pytest -q` → `22 passed in 0.58s`（见 `evidence/pytest-20261127.log`）
 - 分布：AC1 7 项、AC2 4 项、AC3 3 项、AC4 2 项、AC5 3 项、模板结构 3 项
 
 ## 变异自证
 
 - `python3 scripts/mutation_check.py` → `MUTATION CHECK: PASS`（见 `evidence/mutation-20261127.log`）
-- A 相原样全量：22 passed in 0.34s
+- A 相原样全量：22 passed in 0.54s
 - B 相变异 1（第④步只计数、不改待办状态）：AC3 文件 `2 failed, 1 passed`，变红
 - B 相变异 2（遗留未转交数恒返回 0）：AC5 文件 `2 failed, 1 passed`，变红
-- C 相：引擎源文件 SHA256 变异前后一致 `f2764205d09927f8e9767590d25291cdeaf50eed4686c42d341269adc7b64b9a`，原样全量 22 passed in 0.58s
+- C 相：引擎源文件 SHA256 变异前后一致 `f2764205d09927f8e9767590d25291cdeaf50eed4686c42d341269adc7b64b9a`，原样全量 22 passed in 0.41s
+- 实测修掉的问题：`pick_test_py` 对不存在的 `.venv/bin/python` 直接 subprocess 会抛 FileNotFoundError，CI run 45989184484 因此失败；已改为候选不存在时跳过（见 `scripts/mutation_check.py` 注释），无 venv 的临时副本实测 `MUTATION CHECK: PASS`
 
 ## 一键自测
 

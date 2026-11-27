@@ -44,9 +44,15 @@ def copy_tree(dst: Path) -> None:
 
 
 def pick_test_py() -> str:
-    """优先用 .venv 里的解释器（setup.sh 也是这条线），都没有才用当前解释器。"""
+    """优先用 .venv 里的解释器（setup.sh 也是这条线），都没有才用当前解释器。
+
+    候选不存在时直接跳过：CI 机上没有 .venv，subprocess 跑不存在的路径会抛
+    FileNotFoundError（run 45989184484 实测），不能只看 returncode。
+    """
     candidates = [ROOT / ".venv" / "bin" / "python", Path(sys.executable)]
     for candidate in candidates:
+        if not Path(candidate).is_file():
+            continue
         proc = subprocess.run([str(candidate), "-c", "import pytest"],
                               capture_output=True, timeout=60)
         if proc.returncode == 0:

@@ -4,17 +4,17 @@ TEST_PY=.venv/bin/python (pytest 9.2.0)
 SOP-LINT: PASS
 === 2/4 自测 pytest ===
 ......................                                                   [100%]
-22 passed in 0.33s
+22 passed in 0.23s
 === 3/4 变异自证 ===
 === A 相：原样全量 ===
-22 passed in 0.43s
+22 passed in 0.31s
 === B 相：变异 1（第④步只计数、不改状态）===
-2 failed, 1 passed in 0.28s
+2 failed, 1 passed in 0.14s
 === B 相：变异 2（遗留未转交数恒为 0）===
-2 failed, 1 passed in 0.30s
+2 failed, 1 passed in 0.11s
 === C 相：源文件未动 + 原样全量 ===
 引擎源文件 SHA256 变异前后一致 f2764205d09927f8e9767590d25291cdeaf50eed4686c42d341269adc7b64b9a
-22 passed in 0.40s
+22 passed in 0.39s
 MUTATION CHECK: PASS
 === 4/4 核对 MANIFEST（本地有 MANIFEST 时）===
 ./.github/workflows/ci.yml: OK
